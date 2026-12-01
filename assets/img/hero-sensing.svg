@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="camBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1c1d21"/><stop offset=".45" stop-color="#3a3c43"/><stop offset="1" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#121316"/><stop offset=".5" stop-color="#2f3137"/><stop offset="1" stop-color="#101113"/>
+    </linearGradient>
+    <linearGradient id="ringTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a4d55"/><stop offset=".5" stop-color="#2a2c32"/><stop offset="1" stop-color="#1a1b1f"/>
+    </linearGradient>
+    <linearGradient id="ringSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#141518"/><stop offset=".5" stop-color="#2c2e34"/><stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3446" stop-opacity=".40"/>
+      <stop offset=".3" stop-color="#34d36a" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#3b82ff" stop-opacity=".34"/>
+      <stop offset=".8" stop-color="#b43cff" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#ff3446" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="coneFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+    <mask id="coneMask"><rect x="0" y="290" width="600" height="260" fill="url(#coneFade)"/></mask>
+    <radialGradient id="spot" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#7aa7ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="stage" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#26272c"/><stop offset="1" stop-color="#121316"/>
+    </radialGradient>
+    <linearGradient id="chipTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8c7dff"/><stop offset=".5" stop-color="#7fa8ff"/><stop offset="1" stop-color="#c58bff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <!-- stage -->
+  <ellipse cx="300" cy="500" rx="250" ry="62" fill="url(#stage)"/>
+  <ellipse cx="300" cy="500" rx="250" ry="62" fill="none" stroke="#3a3c43" stroke-width="1"/>
+  <ellipse cx="300" cy="494" rx="210" ry="50" fill="url(#spot)"/>
+
+  <!-- light cone -->
+  <path d="M190 300 L410 300 L500 492 Q300 545 100 492 Z" fill="url(#cone)" filter="url(#soft)" mask="url(#coneMask)"/>
+
+  <!-- part (chip) -->
+  <g>
+    <path d="M300 462 L388 490 L300 518 L212 490 Z" fill="#0d0e10"/>
+    <path d="M300 452 L388 480 L388 490 L300 518 L212 490 L212 480 Z" fill="#17181b"/>
+    <path d="M300 452 L388 480 L300 508 L212 480 Z" fill="url(#chipTop)"/>
+    <path d="M300 452 L388 480 L300 508 L212 480 Z" fill="none" stroke="#e6e9ff" stroke-opacity=".9" stroke-width="1.2"/>
+    <path d="M300 464 L350 480 L300 496 L250 480 Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1"/><path d="M276 474 L318 489" stroke="#2a1f5c" stroke-width="2.2"/><path d="M276 472.6 L318 487.6" stroke="#ffffff" stroke-opacity=".7" stroke-width="1"/>
+    <g fill="#ffffff" fill-opacity=".85">
+      <circle cx="232" cy="477" r="2"/><circle cx="244" cy="473" r="2"/><circle cx="256" cy="469" r="2"/><circle cx="268" cy="465" r="2"/>
+      <circle cx="332" cy="465" r="2"/><circle cx="344" cy="469" r="2"/><circle cx="356" cy="473" r="2"/><circle cx="368" cy="477" r="2"/>
+      <circle cx="232" cy="483" r="2"/><circle cx="244" cy="487" r="2"/><circle cx="256" cy="491" r="2"/><circle cx="268" cy="495" r="2"/>
+      <circle cx="332" cy="495" r="2"/><circle cx="344" cy="491" r="2"/><circle cx="356" cy="487" r="2"/><circle cx="368" cy="483" r="2"/>
+    </g>
+  </g>
+
+  <!-- ring light: side band -->
+  <path d="M120 270 L120 292 A180 50 0 0 0 480 292 L480 270 Z" fill="url(#ringSide)"/>
+  <!-- ring light: top surface with hole -->
+  <path fill-rule="evenodd" fill="url(#ringTop)"
+        d="M120 270 A180 50 0 1 0 480 270 A180 50 0 1 0 120 270 Z
+           M190 270 A110 29 0 1 0 410 270 A110 29 0 1 0 190 270 Z"/>
+  <ellipse cx="300" cy="270" rx="180" ry="50" fill="none" stroke="#5a5d66" stroke-width="1"/>
+  <!-- inner bevel glow -->
+  <ellipse cx="300" cy="272" rx="112" ry="30" fill="none" stroke="#9fb8ff" stroke-width="5" stroke-opacity=".45" filter="url(#soft2)"/>
+
+  <!-- LEDs -->
+  <g filter="url(#glow)">
+    <circle cx="445.0" cy="270.0" r="4.4" fill="#ff3446"/>
+    <circle cx="441.4" cy="277.3" r="4.4" fill="#ff3446"/>
+    <circle cx="430.6" cy="284.3" r="4.4" fill="#ff3446"/>
+    <circle cx="413.4" cy="290.6" r="4.4" fill="#ff3446"/>
+    <circle cx="390.4" cy="295.8" r="4.4" fill="#34d36a"/>
+    <circle cx="362.9" cy="299.7" r="4.4" fill="#34d36a"/>
+    <circle cx="332.3" cy="302.2" r="4.4" fill="#34d36a"/>
+    <circle cx="300.0" cy="303.0" r="4.4" fill="#3b82ff"/>
+    <circle cx="267.7" cy="302.2" r="4.4" fill="#3b82ff"/>
+    <circle cx="237.1" cy="299.7" r="4.4" fill="#3b82ff"/>
+    <circle cx="209.6" cy="295.8" r="4.4" fill="#3b82ff"/>
+    <circle cx="186.6" cy="290.6" r="4.4" fill="#ffffff"/>
+    <circle cx="169.4" cy="284.3" r="4.4" fill="#ffffff"/>
+    <circle cx="158.6" cy="277.3" r="4.4" fill="#ffffff"/>
+    <circle cx="155.0" cy="270.0" r="4.4" fill="#b43cff"/>
+    <circle cx="158.6" cy="262.7" r="4.4" fill="#b43cff"/>
+    <circle cx="169.4" cy="255.7" r="4.4" fill="#b43cff"/>
+    <circle cx="186.6" cy="249.4" r="4.4" fill="#b43cff"/>
+    <circle cx="209.6" cy="244.2" r="4.4" fill="#ff3446"/>
+    <circle cx="237.1" cy="240.3" r="4.4" fill="#ff3446"/>
+    <circle cx="362.9" cy="240.3" r="4.4" fill="#34d36a"/>
+    <circle cx="390.4" cy="244.2" r="4.4" fill="#34d36a"/>
+    <circle cx="413.4" cy="249.4" r="4.4" fill="#3b82ff"/>
+    <circle cx="430.6" cy="255.7" r="4.4" fill="#3b82ff"/>
+    <circle cx="441.4" cy="262.7" r="4.4" fill="#3b82ff"/>
+  </g>
+  <g fill="#ffe3e6">
+    <circle cx="445.0" cy="270.0" r="1.5"/>
+    <circle cx="441.4" cy="277.3" r="1.5"/>
+    <circle cx="430.6" cy="284.3" r="1.5"/>
+    <circle cx="413.4" cy="290.6" r="1.5"/>
+    <circle cx="390.4" cy="295.8" r="1.5"/>
+    <circle cx="362.9" cy="299.7" r="1.5"/>
+    <circle cx="332.3" cy="302.2" r="1.5"/>
+    <circle cx="300.0" cy="303.0" r="1.5"/>
+    <circle cx="267.7" cy="302.2" r="1.5"/>
+    <circle cx="237.1" cy="299.7" r="1.5"/>
+    <circle cx="209.6" cy="295.8" r="1.5"/>
+    <circle cx="186.6" cy="290.6" r="1.5"/>
+    <circle cx="169.4" cy="284.3" r="1.5"/>
+    <circle cx="158.6" cy="277.3" r="1.5"/>
+    <circle cx="155.0" cy="270.0" r="1.5"/>
+    <circle cx="158.6" cy="262.7" r="1.5"/>
+    <circle cx="169.4" cy="255.7" r="1.5"/>
+    <circle cx="186.6" cy="249.4" r="1.5"/>
+    <circle cx="209.6" cy="244.2" r="1.5"/>
+    <circle cx="237.1" cy="240.3" r="1.5"/>
+    <circle cx="362.9" cy="240.3" r="1.5"/>
+    <circle cx="390.4" cy="244.2" r="1.5"/>
+    <circle cx="413.4" cy="249.4" r="1.5"/>
+    <circle cx="430.6" cy="255.7" r="1.5"/>
+    <circle cx="441.4" cy="262.7" r="1.5"/>
+  </g>
+  <!-- camera -->
+  <rect x="246" y="34" width="108" height="118" rx="6" fill="url(#camBody)"/>
+  <rect x="246" y="34" width="108" height="118" rx="6" fill="none" stroke="#4b4e56" stroke-width="1"/>
+  <rect x="246" y="58" width="108" height="3" fill="#e0001a"/><text x="300" y="100" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8a8f98" letter-spacing="1.5">HYBRID</text><text x="300" y="116" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8a8f98" letter-spacing="1.5">DATA CAM</text>
+  <rect x="262" y="152" width="76" height="16" fill="#202125"/>
+  <rect x="268" y="168" width="64" height="94" fill="url(#lens)"/>
+  <rect x="268" y="186" width="64" height="2" fill="#4b4e56"/>
+  <rect x="268" y="206" width="64" height="2" fill="#4b4e56"/>
+  <ellipse cx="300" cy="262" rx="32" ry="8" fill="#0b0c0e" stroke="#4b4e56"/>
+  <rect x="268" y="226" width="64" height="2" fill="#4b4e56"/>
+
+  <!-- cable -->
+  <path d="M480 282 C520 282 540 300 560 330" stroke="#2a2c31" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
