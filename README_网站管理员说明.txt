@@ -1,45 +1,38 @@
 Ronisens 网站新版文件包 —— 给网站管理员的说明
 ==============================================
 
-一、这是什么
-新版 Ronisens 首页沿用了现有 ronisens.com 的风格：白色顶栏、左图右黑底的首屏、居中的大标题、
-产品照片网格、黑色区块、黑色页脚、方角大写按钮，字体同样是 Roboto / Source Sans。
-纯 HTML + CSS，没有 JavaScript。直接双击 index.html 就能在电脑上预览。
+一、整体思路
+新版保留现有 ronisens.com 的风格和多层结构，主要改的是业务内容：
+从光源和视觉质检，扩展到测量传感、视觉部件和工业品供应寻源；
+视觉质检部分按应用领域重新整理并补充了内容。
 
-  index.html             新版首页（所有内容都在这一页，顶部菜单跳到各个区块）
-  assets/css/style.css   样式
-  assets/img/            Logo、产品照片、合作伙伴 Logo、行业插图和首屏插图
+二、页面清单（11 页，纯 HTML + CSS，不用 JavaScript，双击 index.html 即可预览）
+  index.html               首页（沿用原首页各区块，新增"What We Do"四条业务线、"Solutions by Application"、"One Partner, Many Technologies"）
+  code-reader.html         产品 > Code Reader（原 Barcoder Reader 页：CX-500/1000/2000、Advanced Imaging Tools、Applications、Data Sheets、Subscribe）
+  machine-vision.html      产品 > Machine Vision（原页内容，修正错别字）
+  vision-components.html   产品 > Vision Components（原页标题误写为 "Innovative Robotics Solutions"，已改正，并为每个部件补了简介）
+  measurement.html         产品 > Measurement（原页的介绍文字是建站模板的 RPA/机器人占位文字，已全部换成真实产品介绍）
+  color-spectrum.html      产品 > Color Spectrum（同上，占位文字已替换）
+  industrial-supply.html   产品 > Industrial Supply（新增：自动化部件、MRO 耗材、备件计划和寻源流程）
+  solutions.html           Solutions（新增：六大应用领域、产品×应用对照表、行业）
+  partners.html            Partners（新增：自有技术 / 代理品牌 / 行业合作，以及面向厂家的合作入口）
+  knowledge-base.html      Knowledge Base（资料类别说明 + 申请访问；原站的会员登录区如保留 GoDaddy 可继续使用）
+  contact.html             Contact（地址、地图、留言、预约）
 
-页面从上到下依次是：
-  首屏 → 关键数字 → Product Highlights（9 款产品）→ Solutions by Application（6 类应用）
-  → Industry Solutions（6 个行业）→ One Partner, Many Technologies（自有技术 / 合作品牌 / 行业合作 / 工业品寻源）
-  → What makes us special → Book a meeting → About Us + Partners → Contact → 页脚
+三、修正的问题
+  - 联系区的 Google 地图原来显示"出了点问题"，已改为免密钥的 Google 地图嵌入。
+  - 首页产品区原来有重复的 "In-line Color Measurement"、缺图的 "Area and Linescan Camera"，已修正。
+  - 错别字：Barcoder → Code Reader，Photometic → Photometric，angels → angles，recognization → recognition，virtural → virtual。
 
-二、图片说明（重要）
-  - 9 张产品照片和 3 个合作伙伴 Logo（WeSpectra、TMS-Lite、Vico Imaging）取自现网站上我们自己上传的图片。
-  - 现网站上的机械臂、拼图、乐高等背景大图是 GoDaddy 建站编辑器自带的 Getty 图库照片，
-    授权通常只限在 GoDaddy 建站编辑器的网站里使用，所以新版没有用，改成了原创插图和色块。
-    搬到别的主机后请不要再把那些照片复制过来。
+四、图片
+  - 产品照片、应用案例图、数据表图片和合作伙伴 Logo，均取自现网站上我们自己上传的图片。
+  - 原站的机械臂、拼图、乐高、行业背景大图是 GoDaddy 建站编辑器自带的 Getty 图库照片，授权一般只限在
+    GoDaddy 建站编辑器的网站里使用，所以这一版改用了原创插图和色块。继续用 GoDaddy 的话，这些位置也可以换回编辑器里的照片。
 
-三、上线方式
-现在的网站是用 GoDaddy Website Builder（建站编辑器）做的，不能直接上传 HTML 文件。两种做法：
+五、上线方式
+  方案 A：换成能放静态文件的主机（GoDaddy Web Hosting、Cloudflare Pages、Netlify 等），上传本文件夹全部内容，
+          再把 ronisens.com 的 A / CNAME 记录指过去。只改网站记录，不要动 MX 记录，否则 info@ronisens.com 会收不到信。
+  方案 B：继续用 GoDaddy Website Builder，按这一版的页面、区块和文字在编辑器里逐页更新。
 
-  方案 A：换成能放静态文件的主机
-    - 可以用 GoDaddy Web Hosting（cPanel），或 Cloudflare Pages、Netlify 等静态网站托管；
-    - 把本文件夹里的全部内容（保持目录结构）上传到网站根目录；
-    - 再把 ronisens.com 的 A / CNAME 记录指向新主机。
-    - 注意：只改网站相关的 A / CNAME 记录，不要动 MX 记录，否则 info@ronisens.com 收不到信。
-    - 现网站上的产品子页面（Barcode Reader、Machine Vision 等）和 Knowledge Base 不在这个文件包里，
-      搬家前请另外导出或重做。
-
-  方案 B：继续用 GoDaddy Website Builder
-    - 按本页的区块顺序和文字，在编辑器里调整现有首页；
-    - assets/img 里的产品图、行业插图可以直接上传（SVG 若编辑器不支持，可先转成 PNG）。
-
-四、表单与预约
-  - "Book a meeting" 两个按钮和联系表单都会打开访客的邮件程序，发信到 info@ronisens.com。
-  - 如果继续用 GoDaddy，可以保留 GoDaddy 自带的预约（Bookings）和表单功能，替换这几个按钮。
-
-五、上线前请核对
-  1. 产品卖点文字来自现网站和公司技术介绍，如有变化请更新。
-  2. 地址、邮箱沿用现网站。
+六、表单与预约
+  按钮和表单会打开访客的邮件程序发到 info@ronisens.com。继续用 GoDaddy 的话，可保留它自带的表单和 Bookings 预约功能。
